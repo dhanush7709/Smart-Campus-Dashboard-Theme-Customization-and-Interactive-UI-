@@ -1,0 +1,381 @@
+/* =========================================================
+   1. DESIGN TOKENS (LIGHT & DARK THEME VARIABLES)
+   ========================================================= */
+:root {
+  /* Color Palette - Light Mode */
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-color: #f4f6fb;
+  --surface-nav: #ffffff;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --tag-bg: #dbeafe;
+  --tag-text: #1e40af;
+
+  /* Urgent State Colors (used by :has()) */
+  --urgent-border: #ef4444;
+  --urgent-bg: #fef2f2;
+  --urgent-badge-bg: #fee2e2;
+  --urgent-badge-text: #b91c1c;
+
+  /* Spacing & Radii */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* Shadows & Motion */
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
+  --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark Theme Overrides via data-theme="dark" */
+[data-theme="dark"] {
+  --primary-color: #60a5fa;
+  --primary-hover: #93c5fd;
+  --bg-color: #0f172a;
+  --surface-nav: #1e293b;
+  --card-bg: #1e293b;
+  --text-color: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --tag-bg: #1e3a8a;
+  --tag-text: #bfdbfe;
+
+  --urgent-border: #f87171;
+  --urgent-bg: #2a181d;
+  --urgent-badge-bg: #7f1d1d;
+  --urgent-badge-text: #fecaca;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================================
+   2. BASE & RESET STYLES
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: var(--theme-transition);
+  min-height: 100vh;
+}
+
+/* =========================================================
+   3. HEADER & NAVIGATION
+   ========================================================= */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--surface-nav);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: var(--theme-transition);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.logo-badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+[data-theme="dark"] .logo-badge {
+  color: #0f172a;
+}
+
+.brand-title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.main-nav {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: var(--theme-transition), transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color);
+  background-color: var(--tag-bg);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--theme-transition), transform 0.2s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   4. DASHBOARD LAYOUT & ENTRANCE ANIMATION
+   ========================================================= */
+.dashboard-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+
+.dashboard-intro {
+  margin-bottom: var(--space-lg);
+}
+
+.dashboard-intro p {
+  color: var(--text-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Establish Container Query Context on each grid cell */
+.card-container {
+  container-type: inline-size;
+  container-name: card-box;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--space-md);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--theme-transition), transform 0.25s ease;
+  animation: cardEntrance 0.5s ease-out backwards;
+}
+
+/* Staggered card entrance using GPU-only transform + opacity */
+.card-container:nth-child(1) .card { animation-delay: 0.05s; }
+.card-container:nth-child(2) .card { animation-delay: 0.12s; }
+.card-container:nth-child(3) .card { animation-delay: 0.19s; }
+.card-container:nth-child(4) .card { animation-delay: 0.26s; }
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+/* =========================================================
+   5. MODERN CSS :has() SELECTOR IMPLEMENTATION
+   Highlights the Announcements card when urgent checkbox is checked
+   ========================================================= */
+.card:has(.urgent-checkbox:checked) {
+  border-color: var(--urgent-border);
+  background-color: var(--urgent-bg);
+  border-width: 2px;
+}
+
+.card:has(.urgent-checkbox:checked) .urgent-badge {
+  background-color: var(--urgent-badge-bg);
+  color: var(--urgent-badge-text);
+}
+
+/* =========================================================
+   6. CARD INTERNALS & CONTAINER QUERIES (@container)
+   ========================================================= */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: var(--space-md);
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.info-list li {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+.info-list span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pin-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: var(--space-sm);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #0f172a;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Container Query: Adapt card layout when container width >= 440px */
+@container card-box (min-width: 440px) {
+  .card-header {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .info-list li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .btn-primary {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+/* =========================================================
+   7. PERFORMANCE NOTE & REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+.perf-note {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--card-bg);
+  border-left: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.perf-note h4 {
+  color: var(--text-color);
+  margin-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover,
+  .btn-primary:hover,
+  .theme-btn:hover {
+    transform: none;
+  }
+}
